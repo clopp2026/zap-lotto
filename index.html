@@ -250,7 +250,7 @@
         .gm { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:12px; color:var(--dim); } .gm b { color:var(--head); font-family:'JetBrains Mono',monospace; }
         .gm .hist { width:100%; color:var(--muted); } .gm .hist b { color:var(--em); font-family:inherit; }
         .res-top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
-        #out.empty .res-top .mini { visibility:hidden; }
+        #out.empty .res-top .copybtn { visibility:hidden; }
         .ranges { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding:5px; border-radius:12px; background:var(--well); border:1px solid var(--border); }
         .ranges button { padding:9px 4px; border-radius:9px; border:0; background:none; color:var(--muted); font-weight:700; font-size:13.5px; cursor:pointer; }
         .ranges button.on { background:var(--em-strong); color:#020617; }
@@ -301,6 +301,8 @@
         @media (max-width:340px) { .game .ball { width:27px; height:27px; font-size:11.5px; } .game .balls { gap:3px; } .latest .ball { width:28px; height:28px; font-size:12px; } .latest .balls { gap:3px; } }
         @media (max-width:640px) { .latest { padding:14px; } .latest .balls { flex-wrap:nowrap; gap:3px; } .latest .ball { width:29px; height:29px; font-size:12px; } .latest .plus { font-size:12px; } }
         @media (max-width:340px) { .latest .ball { width:26px; height:26px; font-size:11px; } .latest .balls { gap:2px; } }
+        .copybtn { display:inline-flex; align-items:center; gap:6px; height:34px; padding:0 12px; border-radius:10px; border:1px solid var(--border); background:var(--well); color:var(--muted); font-weight:700; font-size:13px; white-space:nowrap; cursor:pointer; flex:0 0 auto; }
+        .copybtn:hover { color:var(--em); border-color:var(--em-strong); }
     </style>
 </head>
 <body data-tool="gen">
@@ -341,7 +343,7 @@
                     <button class="btn wide" id="go"><i class="fa-solid fa-wand-magic-sparkles"></i> 번호 뽑기</button>
                 </div>
                 <div class="result empty" id="out">
-                    <div class="res-top"><span class="mini-h">추천 번호</span><button class="mini" id="copy"><i class="fa-regular fa-copy"></i> 복사</button></div>
+                    <div class="res-top"><span class="mini-h">추천 번호</span><button class="copybtn" id="copy"><i class="fa-regular fa-copy"></i> 복사</button></div>
                     <div id="games-out"><p class="note">방식을 고르고 "번호 뽑기"를 누르면 여기에 조합이 나와요.</p></div>
                     <p class="note">역대 1등과 똑같은 조합은 자동으로 빼요. 어떤 조합이든 1등 확률은 1/8,145,060으로 같아요.</p>
                 </div>
@@ -394,6 +396,6 @@
     </footer>
     <div class="toast" id="toast" role="status"></div>
     <script src="data.js?v=1252"></script>
-    <script src="lotto.js?v=2"></script>
+    <script src="lotto.js?v=3"></script>
 </body>
 </html>
