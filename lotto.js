@@ -168,8 +168,8 @@
         let range = 0, bonus = false;
         function render() {
             const list = range ? DRAWS.slice(-range) : DRAWS, s = stats(list);
-            const f = s.f.map((v, n) => v + (bonus ? s.fb[n] : 0)), max = Math.max(...f.slice(1));
-            $('freq').innerHTML = f.slice(1).map((v, i) => '<div class="fq"><span class="fn ' + color(i + 1) + '">' + (i + 1) + '</span><div class="fb"><i class="' + color(i + 1) + '" style="width:' + (v / max * 100).toFixed(1) + '%"></i></div><b>' + v + '</b></div>').join('');
+            const f = s.f.map((v, n) => v + (bonus ? s.fb[n] : 0)), max = Math.max(...f.slice(1)), min = Math.min(...f.slice(1)), base = Math.max(0, min - (max - min) * 0.6);
+            $('freq').innerHTML = f.slice(1).map((v, i) => '<div class="fq"><span class="fn ' + color(i + 1) + '">' + (i + 1) + '</span><div class="fb"><i class="' + color(i + 1) + '" style="width:' + (max === base ? 100 : (v - base) / (max - base) * 100).toFixed(1) + '%"></i></div><b>' + v + '</b></div>').join('');
             const nums = [...Array(45)].map((_, i) => i + 1);
             const top = [...nums].sort((a, b) => f[b] - f[a] || a - b).slice(0, 6), low = [...nums].sort((a, b) => f[a] - f[b] || a - b).slice(0, 6);
             const gap = [...nums].sort((a, b) => ALL.gap[b] - ALL.gap[a]).slice(0, 6);
@@ -184,7 +184,7 @@
                 d.n.forEach(x => zone[Math.min(4, Math.floor((x - 1) / 10))]++);
             }
             const pct = (v, t) => (v / t * 100).toFixed(1) + '%';
-            const bars = rows => rows.map(([l, v, t]) => '<div class="pr"><span>' + l + '</span><div class="fb"><i style="width:' + (v / t * 100).toFixed(1) + '%"></i></div><b>' + pct(v, t) + '</b></div>').join('');
+            const bars = rows => { const top = Math.max(...rows.map(r => r[1] / r[2])) || 1; return rows.map(([l, v, t]) => '<div class="pr"><span>' + l + '</span><div class="fb"><i style="width:' + (v / t / top * 100).toFixed(1) + '%"></i></div><b>' + pct(v, t) + '</b></div>').join(''); };
             const N = list.length;
             $('p-odd').innerHTML = bars([6, 5, 4, 3, 2, 1, 0].map(k => ['홀' + k + ':짝' + (6 - k), odd[k], N]));
             $('p-sum').innerHTML = bars(['~99', '100~124', '125~149', '150~174', '175~'].map(k => [k, sums[k] || 0, N]));
@@ -214,7 +214,7 @@
                 const rank = m === 6 ? 1 : m === 5 && set.has(d.b) ? 2 : m === 5 ? 3 : m === 4 ? 4 : m === 3 ? 5 : 0;
                 if (rank) { cnt[rank]++; hits.push({ d, rank }); }
             }
-            const best = hits.reduce((a, h) => !a || h.rank < a.rank ? h : a, null);
+            const best = hits.reduce((a, h) => !a || h.rank <= a.rank ? h : a, null);
             $('ck-head').textContent = best ? '역대 최고 성적: ' + best.rank + '등 (제' + best.d.no + '회)' : '1~5등에 한 번도 걸리지 않은 번호예요';
             $('ck-sum').innerHTML = [1, 2, 3, 4, 5].map(r => '<div><span>' + r + '등</span><b>' + cnt[r] + '</b></div>').join('');
             hits.sort((a, b) => a.rank - b.rank || b.d.no - a.d.no);
